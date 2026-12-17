@@ -5,6 +5,7 @@ description = "Copilot de pricing: agente con MCP, RAG y evals sobre datos de e-
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=2.0.1",
+    "google-genai>=3.11.1",
     "pandas>=3.1.2",
     "python-dotenv>=1.2.4",
 ]
