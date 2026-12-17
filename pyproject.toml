@@ -1,0 +1,15 @@
+[project]
+name = "copilot-pricing"
+version = "0.1.0"
+description = "Copilot de pricing: agente con MCP, RAG y evals sobre datos de e-commerce"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "pandas>=3.1.2",
+    "python-dotenv>=1.2.4",
+]
+
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"

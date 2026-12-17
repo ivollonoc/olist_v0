@@ -1,0 +1,20 @@
+# Secretos
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datos (pesados; se descargan con un script)
+data/raw/*
+!data/raw/.gitkeep
+*.duckdb
+*.duckdb.wal
+
+# Sistema
+.DS_Store
+.ipynb_checkpoints/
+
+# Notas privadas de trabajo (no se suben)
+notas/
