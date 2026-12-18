@@ -153,9 +153,15 @@ def clasificar_lote(
     )
 
 
-def leer_resenas(review_ids: list[str] | None = None) -> list[dict]:
-    """Reseñas con nota 1 a 3 y comentario, ordenadas por review_id (orden fijo)."""
-    con = duckdb.connect(str(DB_PATH), read_only=True)
+def leer_resenas(review_ids: list[str] | None = None, con=None) -> list[dict]:
+    """Reseñas con nota 1 a 3 y comentario, ordenadas por review_id (orden fijo).
+
+    con: conexión abierta a reutilizar (DuckDB no deja abrir el mismo archivo dos veces
+    con configuraciones distintas). Si no se pasa, abre una de solo lectura.
+    """
+    propia = con is None
+    if propia:
+        con = duckdb.connect(str(DB_PATH), read_only=True)
     filas = con.execute(
         """
         SELECT review_id, review_score, review_comment_message
@@ -165,7 +171,8 @@ def leer_resenas(review_ids: list[str] | None = None) -> list[dict]:
         ORDER BY review_id
         """
     ).fetchall()
-    con.close()
+    if propia:
+        con.close()
     resenas = [
         {"review_id": r[0], "nota": r[1], "comentario": " ".join(r[2].split())} for r in filas
     ]
