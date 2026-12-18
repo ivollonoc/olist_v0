@@ -19,3 +19,9 @@ Los subtipos se completan solo si el texto lo dice explícitamente.
 - **Llegó roto**: si el texto culpa al transporte o al embalaje → `logistica/danado`; si es un defecto de fábrica → `producto/no_funciona`.
 - **Distinto al anuncio** (foto, medidas, material) → `producto/distinto_al_anuncio`; **otro producto** directamente → `pedido_incorrecto/producto_equivocado`.
 - **Comentarios positivos con nota baja** ("todo bien", "ótimo") → `otro/sin_queja_clara`.
+- **Anuncio con poca información** (pocas fotos, sin especificaciones), aunque el producto haya llegado bien → `producto/distinto_al_anuncio`.
+- **Daño en el embalaje + falla del producto** → las dos etiquetas: `logistica/danado` y `producto/no_funciona`.
+
+## Historial
+
+- v1 (2026-12-18): primera versión. Revisión humana de 50 reseñas: 48/50 (96%) de acuerdo con Gemini. Los dos criterios de arriba salen de esos desacuerdos.
