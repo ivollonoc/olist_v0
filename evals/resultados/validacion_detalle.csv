@@ -1,0 +1,201 @@
+modelo,review_id,gold,prediccion,ok_categorias,ok_exacto
+gemini-3.8-flash,b8e7c9c38c0c7e12c667d338ed030647,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.8-flash,21ec5f0217404c4c345fae172187b4e3,pedido_incorrecto/producto_equivocado,pedido_incorrecto/producto_equivocado,1,1
+gemini-3.8-flash,0805867b575dcadb78651b154b360c0a,logistica/no_llego; logistica/sin_seguimiento,logistica/no_llego; logistica/sin_seguimiento,1,1
+gemini-3.8-flash,d769d6d2f03d36b3a7598cd23cf57ef8,logistica/atraso; pedido_incorrecto/faltan_piezas,logistica/atraso; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.8-flash,5053771c9d85c3bfa2d529ebfc85fdbb,producto/calidad,producto/calidad,1,1
+gemini-3.8-flash,47b13ac4d4e0a97b44e918810933cb34,producto/calidad,producto/calidad,1,1
+gemini-3.8-flash,4190d698f205d380199c4b1191393550,pedido_incorrecto/producto_equivocado,pedido_incorrecto/producto_equivocado,1,1
+gemini-3.8-flash,2a43b5fe8aef66c72da1ae851962170d,pedido_incorrecto/faltan_piezas,pedido_incorrecto/faltan_piezas,1,1
+gemini-3.8-flash,d5dbb256ec227318c53fc54dcb32ca9e,producto/no_funciona,producto/no_funciona,1,1
+gemini-3.8-flash,1f6cb0a32c3185a692e90d9c41f5a35b,producto/calidad,producto/calidad,1,1
+gemini-3.8-flash,c3e3262d732c0a6b4c3d01f4538a95bf,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.8-flash,d741e7f4cf36c3cbe07339b6150048c7,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.8-flash,9e96bfd48955d3bb58f3cf19b7ba7241,logistica/atraso,logistica/atraso,1,1
+gemini-3.8-flash,1a579a0fd739533eb5cd9db31df91d61,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.8-flash,ab0b54dd2bb2685c2001a3252ebeeef3,logistica/atraso; otro/precio,logistica/atraso; otro/precio,1,1
+gemini-3.8-flash,7ac26429fc8552fd901dfe27cff4974c,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.8-flash,0a1d2ff157c05ebd5a5c3470070d033b,logistica/atraso; producto/calidad,logistica/atraso; producto,1,0
+gemini-3.8-flash,09716d4181bad94853a76b357eaf3202,atencion/cambio_devolucion; producto/calidad,atencion/cambio_devolucion; producto/no_funciona,1,0
+gemini-3.8-flash,1c903c1e01aa443710d5b31858066410,atencion; otro/precio,atencion; otro/cobro,1,0
+gemini-3.8-flash,40368ae04cbf5e00a388b6a924b99039,logistica/atraso; logistica/no_llego,logistica/no_llego,1,0
+gemini-3.8-flash,441882368b48c3b1d7c3b8e9126703b0,logistica/error_entrega; logistica/no_llego,logistica/error_entrega,1,0
+gemini-3.8-flash,92d916544351c0ed7e6524edd81db3e7,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.8-flash,ae8b04004be3f679cdcf1d9434bdc5b8,atencion/cambio_devolucion; pedido_incorrecto/producto_equivocado,atencion/cambio_devolucion; pedido_incorrecto/producto_equivocado,1,1
+gemini-3.8-flash,089041694d7d640eaaae1fc74e0ffab8,pedido_incorrecto/faltan_piezas,pedido_incorrecto/faltan_piezas,1,1
+gemini-3.8-flash,a2d78783d8284b1ecadb3b68e18854d2,producto/calidad,producto/calidad,1,1
+gemini-3.8-flash,3aca3d8c1520a36beb7ead8cb8d5b85b,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.8-flash,cfc76e4e11f297ea7401c31fcce7becb,producto/distinto_al_anuncio,producto/distinto_al_anuncio,1,1
+gemini-3.8-flash,bbda0f82a8660bd24aeb546c0ad6517b,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.8-flash,cb3e6baf4c05015a621702aee6338775,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.8-flash,9e7b1b148af34b33db8faaee0b96140f,producto/calidad,producto/calidad,1,1
+gemini-3.8-flash,7a29be5bc06718dd2f282f4d73db6009,logistica/error_entrega,logistica,1,0
+gemini-3.8-flash,40a950cf4c47ebb435f4a5cfea4b3656,producto/calidad,producto/calidad,1,1
+gemini-3.8-flash,82566fcf8366e7dc4913e2bb7a6df04b,producto/calidad,producto/no_funciona,1,0
+gemini-3.8-flash,aaab917291fea34988b9a0cb60e0716f,pedido_incorrecto/producto_equivocado; producto/distinto_al_anuncio,producto/distinto_al_anuncio,0,0
+gemini-3.8-flash,5148ad2bdca65375e9504355d79c6ad4,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.8-flash,eba602f6f66a903f4981e5f22586daae,logistica/no_llego; stock_cancelacion/sin_stock,logistica/no_llego; stock_cancelacion/sin_stock,1,1
+gemini-3.8-flash,fc4e2b53f6d0e4742bccf83bb2cdd83b,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.8-flash,020a1aed863ef08b414de2559b9aa716,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.8-flash,dcb6c0dc808bb7101f3717be34f7e8f5,pedido_incorrecto/faltan_piezas; stock_cancelacion/cancelado,pedido_incorrecto/faltan_piezas; stock_cancelacion/cancelado,1,1
+gemini-3.8-flash,ea98ee7eb77ad3f059f74548a87feb3a,atencion; logistica/atraso,atencion; logistica/atraso,1,1
+gemini-3.8-flash,2f9d4dfd9bab5aef77ba65e035071f3a,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.8-flash,ca4b44173273a589726cfea7f49fe71c,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.8-flash,7af9d609ac609d703f03b6143b69d09d,atencion/cambio_devolucion; atencion/sin_respuesta,atencion/sin_respuesta,1,0
+gemini-3.8-flash,63d3c4216d96866a644737d71d87588d,pedido_incorrecto/faltan_piezas; producto/distinto_al_anuncio,pedido_incorrecto/faltan_piezas,0,0
+gemini-3.8-flash,5122369d525af3d4e148a9d30e97e948,otro/sin_queja_clara,producto/calidad,0,0
+gemini-3.8-flash,2e889d1c3ef089bdf849c833669f2f04,logistica/no_llego; pedido_incorrecto/faltan_piezas,logistica/no_llego; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.8-flash,3f63e12de5dacb6ecfe0cc8c31740812,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.8-flash,de315454bf99b99e3a442ed08f972313,logistica/danado; producto/no_funciona,logistica/danado; producto/no_funciona,1,1
+gemini-3.8-flash,62b36565e5025c868d505352627ff501,producto/calidad; producto/distinto_al_anuncio,producto/distinto_al_anuncio; producto/no_funciona,1,0
+gemini-3.8-flash,1f4d8ed526e74cbad5e6eb9b808169ac,logistica/no_llego; logistica/plazo_largo,logistica/no_llego; logistica/plazo_largo,1,1
+gemini-3.7-flash,b8e7c9c38c0c7e12c667d338ed030647,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.7-flash,21ec5f0217404c4c345fae172187b4e3,pedido_incorrecto/producto_equivocado,pedido_incorrecto/producto_equivocado,1,1
+gemini-3.7-flash,0805867b575dcadb78651b154b360c0a,logistica/no_llego; logistica/sin_seguimiento,logistica/no_llego; logistica/sin_seguimiento,1,1
+gemini-3.7-flash,d769d6d2f03d36b3a7598cd23cf57ef8,logistica/atraso; pedido_incorrecto/faltan_piezas,logistica/atraso; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.7-flash,5053771c9d85c3bfa2d529ebfc85fdbb,producto/calidad,producto/calidad,1,1
+gemini-3.7-flash,47b13ac4d4e0a97b44e918810933cb34,producto/calidad,producto/calidad,1,1
+gemini-3.7-flash,4190d698f205d380199c4b1191393550,pedido_incorrecto/producto_equivocado,pedido_incorrecto/producto_equivocado,1,1
+gemini-3.7-flash,2a43b5fe8aef66c72da1ae851962170d,pedido_incorrecto/faltan_piezas,pedido_incorrecto/faltan_piezas,1,1
+gemini-3.7-flash,d5dbb256ec227318c53fc54dcb32ca9e,producto/no_funciona,producto/no_funciona,1,1
+gemini-3.7-flash,1f6cb0a32c3185a692e90d9c41f5a35b,producto/calidad,producto/calidad,1,1
+gemini-3.7-flash,c3e3262d732c0a6b4c3d01f4538a95bf,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.7-flash,d741e7f4cf36c3cbe07339b6150048c7,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.7-flash,9e96bfd48955d3bb58f3cf19b7ba7241,logistica/atraso,logistica/atraso,1,1
+gemini-3.7-flash,1a579a0fd739533eb5cd9db31df91d61,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.7-flash,ab0b54dd2bb2685c2001a3252ebeeef3,logistica/atraso; otro/precio,logistica/atraso; otro/precio,1,1
+gemini-3.7-flash,7ac26429fc8552fd901dfe27cff4974c,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.7-flash,0a1d2ff157c05ebd5a5c3470070d033b,logistica/atraso; producto/calidad,logistica/atraso; producto,1,0
+gemini-3.7-flash,09716d4181bad94853a76b357eaf3202,atencion/cambio_devolucion; producto/calidad,atencion; producto/no_funciona,1,0
+gemini-3.7-flash,1c903c1e01aa443710d5b31858066410,atencion; otro/precio,atencion; otro/cobro,1,0
+gemini-3.7-flash,40368ae04cbf5e00a388b6a924b99039,logistica/atraso; logistica/no_llego,logistica/no_llego,1,0
+gemini-3.7-flash,441882368b48c3b1d7c3b8e9126703b0,logistica/error_entrega; logistica/no_llego,logistica/error_entrega,1,0
+gemini-3.7-flash,92d916544351c0ed7e6524edd81db3e7,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.7-flash,ae8b04004be3f679cdcf1d9434bdc5b8,atencion/cambio_devolucion; pedido_incorrecto/producto_equivocado,atencion/cambio_devolucion; pedido_incorrecto/producto_equivocado,1,1
+gemini-3.7-flash,089041694d7d640eaaae1fc74e0ffab8,pedido_incorrecto/faltan_piezas,pedido_incorrecto/faltan_piezas,1,1
+gemini-3.7-flash,a2d78783d8284b1ecadb3b68e18854d2,producto/calidad,producto/calidad,1,1
+gemini-3.7-flash,3aca3d8c1520a36beb7ead8cb8d5b85b,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.7-flash,cfc76e4e11f297ea7401c31fcce7becb,producto/distinto_al_anuncio,producto/distinto_al_anuncio,1,1
+gemini-3.7-flash,bbda0f82a8660bd24aeb546c0ad6517b,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.7-flash,cb3e6baf4c05015a621702aee6338775,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.7-flash,9e7b1b148af34b33db8faaee0b96140f,producto/calidad,producto/calidad,1,1
+gemini-3.7-flash,7a29be5bc06718dd2f282f4d73db6009,logistica/error_entrega,logistica,1,0
+gemini-3.7-flash,40a950cf4c47ebb435f4a5cfea4b3656,producto/calidad,producto/calidad,1,1
+gemini-3.7-flash,82566fcf8366e7dc4913e2bb7a6df04b,producto/calidad,producto/calidad,1,1
+gemini-3.7-flash,aaab917291fea34988b9a0cb60e0716f,pedido_incorrecto/producto_equivocado; producto/distinto_al_anuncio,pedido_incorrecto/producto_equivocado; producto/distinto_al_anuncio,1,1
+gemini-3.7-flash,5148ad2bdca65375e9504355d79c6ad4,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.7-flash,eba602f6f66a903f4981e5f22586daae,logistica/no_llego; stock_cancelacion/sin_stock,logistica/no_llego; stock_cancelacion/sin_stock,1,1
+gemini-3.7-flash,fc4e2b53f6d0e4742bccf83bb2cdd83b,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.7-flash,020a1aed863ef08b414de2559b9aa716,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.7-flash,dcb6c0dc808bb7101f3717be34f7e8f5,pedido_incorrecto/faltan_piezas; stock_cancelacion/cancelado,pedido_incorrecto/faltan_piezas; stock_cancelacion/cancelado,1,1
+gemini-3.7-flash,ea98ee7eb77ad3f059f74548a87feb3a,atencion; logistica/atraso,atencion; logistica/atraso,1,1
+gemini-3.7-flash,2f9d4dfd9bab5aef77ba65e035071f3a,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.7-flash,ca4b44173273a589726cfea7f49fe71c,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.7-flash,7af9d609ac609d703f03b6143b69d09d,atencion/cambio_devolucion; atencion/sin_respuesta,atencion/sin_respuesta,1,0
+gemini-3.7-flash,63d3c4216d96866a644737d71d87588d,pedido_incorrecto/faltan_piezas; producto/distinto_al_anuncio,pedido_incorrecto/faltan_piezas; producto/distinto_al_anuncio,1,1
+gemini-3.7-flash,5122369d525af3d4e148a9d30e97e948,otro/sin_queja_clara,producto/calidad,0,0
+gemini-3.7-flash,2e889d1c3ef089bdf849c833669f2f04,logistica/no_llego; pedido_incorrecto/faltan_piezas,logistica/no_llego; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.7-flash,3f63e12de5dacb6ecfe0cc8c31740812,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.7-flash,de315454bf99b99e3a442ed08f972313,logistica/danado; producto/no_funciona,logistica/danado; producto/no_funciona,1,1
+gemini-3.7-flash,62b36565e5025c868d505352627ff501,producto/calidad; producto/distinto_al_anuncio,producto/calidad,1,0
+gemini-3.7-flash,1f4d8ed526e74cbad5e6eb9b808169ac,logistica/no_llego; logistica/plazo_largo,logistica/no_llego; logistica/plazo_largo,1,1
+gemini-3.5-flash-lite,b8e7c9c38c0c7e12c667d338ed030647,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.5-flash-lite,21ec5f0217404c4c345fae172187b4e3,pedido_incorrecto/producto_equivocado,pedido_incorrecto/producto_equivocado,1,1
+gemini-3.5-flash-lite,0805867b575dcadb78651b154b360c0a,logistica/no_llego; logistica/sin_seguimiento,logistica/no_llego; logistica/sin_seguimiento,1,1
+gemini-3.5-flash-lite,d769d6d2f03d36b3a7598cd23cf57ef8,logistica/atraso; pedido_incorrecto/faltan_piezas,logistica/atraso; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.5-flash-lite,5053771c9d85c3bfa2d529ebfc85fdbb,producto/calidad,producto/calidad,1,1
+gemini-3.5-flash-lite,47b13ac4d4e0a97b44e918810933cb34,producto/calidad,logistica/atraso; producto/calidad,0,0
+gemini-3.5-flash-lite,4190d698f205d380199c4b1191393550,pedido_incorrecto/producto_equivocado,pedido_incorrecto/producto_equivocado,1,1
+gemini-3.5-flash-lite,2a43b5fe8aef66c72da1ae851962170d,pedido_incorrecto/faltan_piezas,pedido_incorrecto/faltan_piezas,1,1
+gemini-3.5-flash-lite,d5dbb256ec227318c53fc54dcb32ca9e,producto/no_funciona,producto/no_funciona,1,1
+gemini-3.5-flash-lite,1f6cb0a32c3185a692e90d9c41f5a35b,producto/calidad,logistica/atraso; producto/calidad,0,0
+gemini-3.5-flash-lite,c3e3262d732c0a6b4c3d01f4538a95bf,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.5-flash-lite,d741e7f4cf36c3cbe07339b6150048c7,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.5-flash-lite,9e96bfd48955d3bb58f3cf19b7ba7241,logistica/atraso,logistica/atraso,1,1
+gemini-3.5-flash-lite,1a579a0fd739533eb5cd9db31df91d61,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.5-flash-lite,ab0b54dd2bb2685c2001a3252ebeeef3,logistica/atraso; otro/precio,logistica/atraso; otro/precio,1,1
+gemini-3.5-flash-lite,7ac26429fc8552fd901dfe27cff4974c,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.5-flash-lite,0a1d2ff157c05ebd5a5c3470070d033b,logistica/atraso; producto/calidad,logistica/atraso; producto/calidad,1,1
+gemini-3.5-flash-lite,09716d4181bad94853a76b357eaf3202,atencion/cambio_devolucion; producto/calidad,atencion/cambio_devolucion; producto/no_funciona,1,0
+gemini-3.5-flash-lite,1c903c1e01aa443710d5b31858066410,atencion; otro/precio,atencion/sin_respuesta; otro/precio,1,0
+gemini-3.5-flash-lite,40368ae04cbf5e00a388b6a924b99039,logistica/atraso; logistica/no_llego,logistica/no_llego,1,0
+gemini-3.5-flash-lite,441882368b48c3b1d7c3b8e9126703b0,logistica/error_entrega; logistica/no_llego,logistica/error_entrega,1,0
+gemini-3.5-flash-lite,92d916544351c0ed7e6524edd81db3e7,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.5-flash-lite,ae8b04004be3f679cdcf1d9434bdc5b8,atencion/cambio_devolucion; pedido_incorrecto/producto_equivocado,atencion/cambio_devolucion; pedido_incorrecto/producto_equivocado,1,1
+gemini-3.5-flash-lite,089041694d7d640eaaae1fc74e0ffab8,pedido_incorrecto/faltan_piezas,pedido_incorrecto/faltan_piezas,1,1
+gemini-3.5-flash-lite,a2d78783d8284b1ecadb3b68e18854d2,producto/calidad,producto/calidad,1,1
+gemini-3.5-flash-lite,3aca3d8c1520a36beb7ead8cb8d5b85b,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.5-flash-lite,cfc76e4e11f297ea7401c31fcce7becb,producto/distinto_al_anuncio,producto/distinto_al_anuncio,1,1
+gemini-3.5-flash-lite,bbda0f82a8660bd24aeb546c0ad6517b,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.5-flash-lite,cb3e6baf4c05015a621702aee6338775,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.5-flash-lite,9e7b1b148af34b33db8faaee0b96140f,producto/calidad,pedido_incorrecto/producto_equivocado,0,0
+gemini-3.5-flash-lite,7a29be5bc06718dd2f282f4d73db6009,logistica/error_entrega,logistica/atraso,1,0
+gemini-3.5-flash-lite,40a950cf4c47ebb435f4a5cfea4b3656,producto/calidad,producto/calidad,1,1
+gemini-3.5-flash-lite,82566fcf8366e7dc4913e2bb7a6df04b,producto/calidad,producto/no_funciona,1,0
+gemini-3.5-flash-lite,aaab917291fea34988b9a0cb60e0716f,pedido_incorrecto/producto_equivocado; producto/distinto_al_anuncio,pedido_incorrecto/producto_equivocado; producto/distinto_al_anuncio,1,1
+gemini-3.5-flash-lite,5148ad2bdca65375e9504355d79c6ad4,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.5-flash-lite,eba602f6f66a903f4981e5f22586daae,logistica/no_llego; stock_cancelacion/sin_stock,logistica/no_llego; stock_cancelacion/sin_stock,1,1
+gemini-3.5-flash-lite,fc4e2b53f6d0e4742bccf83bb2cdd83b,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.5-flash-lite,020a1aed863ef08b414de2559b9aa716,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.5-flash-lite,dcb6c0dc808bb7101f3717be34f7e8f5,pedido_incorrecto/faltan_piezas; stock_cancelacion/cancelado,pedido_incorrecto/faltan_piezas; stock_cancelacion/cancelado,1,1
+gemini-3.5-flash-lite,ea98ee7eb77ad3f059f74548a87feb3a,atencion; logistica/atraso,atencion; logistica/atraso,1,1
+gemini-3.5-flash-lite,2f9d4dfd9bab5aef77ba65e035071f3a,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.5-flash-lite,ca4b44173273a589726cfea7f49fe71c,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.5-flash-lite,7af9d609ac609d703f03b6143b69d09d,atencion/cambio_devolucion; atencion/sin_respuesta,atencion/cambio_devolucion; atencion/sin_respuesta,1,1
+gemini-3.5-flash-lite,63d3c4216d96866a644737d71d87588d,pedido_incorrecto/faltan_piezas; producto/distinto_al_anuncio,pedido_incorrecto/faltan_piezas; producto/distinto_al_anuncio,1,1
+gemini-3.5-flash-lite,5122369d525af3d4e148a9d30e97e948,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.5-flash-lite,2e889d1c3ef089bdf849c833669f2f04,logistica/no_llego; pedido_incorrecto/faltan_piezas,logistica/no_llego,0,0
+gemini-3.5-flash-lite,3f63e12de5dacb6ecfe0cc8c31740812,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.5-flash-lite,de315454bf99b99e3a442ed08f972313,logistica/danado; producto/no_funciona,logistica/danado; producto/no_funciona,1,1
+gemini-3.5-flash-lite,62b36565e5025c868d505352627ff501,producto/calidad; producto/distinto_al_anuncio,producto/calidad; producto/distinto_al_anuncio,1,1
+gemini-3.5-flash-lite,1f4d8ed526e74cbad5e6eb9b808169ac,logistica/no_llego; logistica/plazo_largo,logistica/no_llego; logistica/plazo_largo,1,1
+gemini-3.1-flash-lite,b8e7c9c38c0c7e12c667d338ed030647,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.1-flash-lite,21ec5f0217404c4c345fae172187b4e3,pedido_incorrecto/producto_equivocado,pedido_incorrecto/producto_equivocado,1,1
+gemini-3.1-flash-lite,0805867b575dcadb78651b154b360c0a,logistica/no_llego; logistica/sin_seguimiento,logistica/no_llego; logistica/sin_seguimiento,1,1
+gemini-3.1-flash-lite,d769d6d2f03d36b3a7598cd23cf57ef8,logistica/atraso; pedido_incorrecto/faltan_piezas,logistica/plazo_largo; pedido_incorrecto/faltan_piezas,1,0
+gemini-3.1-flash-lite,5053771c9d85c3bfa2d529ebfc85fdbb,producto/calidad,producto/calidad,1,1
+gemini-3.1-flash-lite,47b13ac4d4e0a97b44e918810933cb34,producto/calidad,producto/calidad,1,1
+gemini-3.1-flash-lite,4190d698f205d380199c4b1191393550,pedido_incorrecto/producto_equivocado,pedido_incorrecto/producto_equivocado,1,1
+gemini-3.1-flash-lite,2a43b5fe8aef66c72da1ae851962170d,pedido_incorrecto/faltan_piezas,pedido_incorrecto/faltan_piezas,1,1
+gemini-3.1-flash-lite,d5dbb256ec227318c53fc54dcb32ca9e,producto/no_funciona,producto/no_funciona,1,1
+gemini-3.1-flash-lite,1f6cb0a32c3185a692e90d9c41f5a35b,producto/calidad,producto/calidad,1,1
+gemini-3.1-flash-lite,c3e3262d732c0a6b4c3d01f4538a95bf,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.1-flash-lite,d741e7f4cf36c3cbe07339b6150048c7,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.1-flash-lite,9e96bfd48955d3bb58f3cf19b7ba7241,logistica/atraso,logistica/atraso,1,1
+gemini-3.1-flash-lite,1a579a0fd739533eb5cd9db31df91d61,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.1-flash-lite,ab0b54dd2bb2685c2001a3252ebeeef3,logistica/atraso; otro/precio,logistica/atraso; otro/precio,1,1
+gemini-3.1-flash-lite,7ac26429fc8552fd901dfe27cff4974c,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.1-flash-lite,0a1d2ff157c05ebd5a5c3470070d033b,logistica/atraso; producto/calidad,logistica/atraso; producto/calidad,1,1
+gemini-3.1-flash-lite,09716d4181bad94853a76b357eaf3202,atencion/cambio_devolucion; producto/calidad,atencion/cambio_devolucion; producto/no_funciona,1,0
+gemini-3.1-flash-lite,1c903c1e01aa443710d5b31858066410,atencion; otro/precio,atencion/sin_respuesta; otro/pago,1,0
+gemini-3.1-flash-lite,40368ae04cbf5e00a388b6a924b99039,logistica/atraso; logistica/no_llego,logistica/no_llego,1,0
+gemini-3.1-flash-lite,441882368b48c3b1d7c3b8e9126703b0,logistica/error_entrega; logistica/no_llego,logistica/error_entrega,1,0
+gemini-3.1-flash-lite,92d916544351c0ed7e6524edd81db3e7,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.1-flash-lite,ae8b04004be3f679cdcf1d9434bdc5b8,atencion/cambio_devolucion; pedido_incorrecto/producto_equivocado,atencion/cambio_devolucion; pedido_incorrecto/producto_equivocado,1,1
+gemini-3.1-flash-lite,089041694d7d640eaaae1fc74e0ffab8,pedido_incorrecto/faltan_piezas,pedido_incorrecto/faltan_piezas,1,1
+gemini-3.1-flash-lite,a2d78783d8284b1ecadb3b68e18854d2,producto/calidad,producto/calidad,1,1
+gemini-3.1-flash-lite,3aca3d8c1520a36beb7ead8cb8d5b85b,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.1-flash-lite,cfc76e4e11f297ea7401c31fcce7becb,producto/distinto_al_anuncio,producto/distinto_al_anuncio,1,1
+gemini-3.1-flash-lite,bbda0f82a8660bd24aeb546c0ad6517b,logistica/no_llego,logistica/no_llego,1,1
+gemini-3.1-flash-lite,cb3e6baf4c05015a621702aee6338775,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.1-flash-lite,9e7b1b148af34b33db8faaee0b96140f,producto/calidad,producto/calidad,1,1
+gemini-3.1-flash-lite,7a29be5bc06718dd2f282f4d73db6009,logistica/error_entrega,logistica,1,0
+gemini-3.1-flash-lite,40a950cf4c47ebb435f4a5cfea4b3656,producto/calidad,producto/calidad,1,1
+gemini-3.1-flash-lite,82566fcf8366e7dc4913e2bb7a6df04b,producto/calidad,producto/no_funciona,1,0
+gemini-3.1-flash-lite,aaab917291fea34988b9a0cb60e0716f,pedido_incorrecto/producto_equivocado; producto/distinto_al_anuncio,pedido_incorrecto/producto_equivocado; producto/distinto_al_anuncio,1,1
+gemini-3.1-flash-lite,5148ad2bdca65375e9504355d79c6ad4,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,atencion/sin_respuesta; pedido_incorrecto/faltan_piezas,1,1
+gemini-3.1-flash-lite,eba602f6f66a903f4981e5f22586daae,logistica/no_llego; stock_cancelacion/sin_stock,logistica/no_llego; stock_cancelacion/sin_stock,1,1
+gemini-3.1-flash-lite,fc4e2b53f6d0e4742bccf83bb2cdd83b,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.1-flash-lite,020a1aed863ef08b414de2559b9aa716,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.1-flash-lite,dcb6c0dc808bb7101f3717be34f7e8f5,pedido_incorrecto/faltan_piezas; stock_cancelacion/cancelado,pedido_incorrecto/faltan_piezas; stock_cancelacion/cancelado,1,1
+gemini-3.1-flash-lite,ea98ee7eb77ad3f059f74548a87feb3a,atencion; logistica/atraso,atencion; logistica/atraso,1,1
+gemini-3.1-flash-lite,2f9d4dfd9bab5aef77ba65e035071f3a,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.1-flash-lite,ca4b44173273a589726cfea7f49fe71c,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.1-flash-lite,7af9d609ac609d703f03b6143b69d09d,atencion/cambio_devolucion; atencion/sin_respuesta,atencion/cambio_devolucion,1,0
+gemini-3.1-flash-lite,63d3c4216d96866a644737d71d87588d,pedido_incorrecto/faltan_piezas; producto/distinto_al_anuncio,pedido_incorrecto/faltan_piezas,0,0
+gemini-3.1-flash-lite,5122369d525af3d4e148a9d30e97e948,otro/sin_queja_clara,otro/sin_queja_clara,1,1
+gemini-3.1-flash-lite,2e889d1c3ef089bdf849c833669f2f04,logistica/no_llego; pedido_incorrecto/faltan_piezas,logistica/no_llego,0,0
+gemini-3.1-flash-lite,3f63e12de5dacb6ecfe0cc8c31740812,atencion/sin_respuesta; logistica/no_llego,atencion/sin_respuesta; logistica/no_llego,1,1
+gemini-3.1-flash-lite,de315454bf99b99e3a442ed08f972313,logistica/danado; producto/no_funciona,logistica/danado; producto/no_funciona,1,1
+gemini-3.1-flash-lite,62b36565e5025c868d505352627ff501,producto/calidad; producto/distinto_al_anuncio,producto/calidad; producto/distinto_al_anuncio,1,1
+gemini-3.1-flash-lite,1f4d8ed526e74cbad5e6eb9b808169ac,logistica/no_llego; logistica/plazo_largo,logistica/no_llego; logistica/plazo_largo,1,1

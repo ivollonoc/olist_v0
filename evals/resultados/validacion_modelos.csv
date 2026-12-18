@@ -1,0 +1,9 @@
+fecha,modelo,acierto_categorias,acierto_exacto,faltantes,tokens_entrada,tokens_salida,tokens_pensamiento,segundos,error
+2026-12-18T11:02:52,gemini-3.8-flash,94.0,76.0,0,2140,3119,0,122.6,
+2026-12-18T11:02:52,gemini-3.7-flash,98.0,82.0,0,2140,3137,0,483.1,
+2026-12-18T11:02:52,gemini-3.6-flash,,,,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+2026-12-18T11:02:52,gemini-3.5-flash,,,,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+2026-12-18T11:02:52,gemini-3.5-flash-lite,92.0,80.0,0,2140,2677,0,11.2,
+2026-12-18T11:02:52,gemini-3.1-flash-lite,96.0,80.0,0,2140,3133,119,6.7,
+2026-12-18T11:02:52,gemini-2.5-flash,,,,,,,,"404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest fe"
+2026-12-18T11:02:52,gemini-2.5-flash-lite,,,,,,,,"404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the late"
