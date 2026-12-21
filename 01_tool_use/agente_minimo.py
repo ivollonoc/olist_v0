@@ -251,16 +251,22 @@ def ejecutar_tool(nombre: str, args: dict) -> dict:
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-def llamar_modelo(cliente, modelo, historial, config, reintentos: int = 2):
-    """generate_content con reintentos ante 503 (modelo saturado, pasa seguido en el plan gratis).
-    Si el modelo elegido sigue saturado, prueba con los de respaldo."""
-    for m in [modelo] + [f for f in MODELOS_RESPALDO if f != modelo]:
-        for intento in range(reintentos):
-            try:
-                return cliente.models.generate_content(model=m, contents=historial, config=config)
-            except genai.errors.ServerError as e:
-                print(f"  ({m} saturado, error {e.code}; intento {intento + 1}/{reintentos})")
-                time.sleep(3 * (intento + 1))
+_saturados: set[str] = set()  # modelos que dieron 503 en esta sesión: no se reintentan
+
+
+def llamar_modelo(cliente, modelo, historial, config):
+    """generate_content con respaldo ante 503 (modelo saturado, frecuente en el plan gratis).
+    Si un modelo da 503, se lo saltea por el resto de la sesión y se usa el siguiente:
+    así el chat no pierde tiempo reintentando en cada pregunta."""
+    candidatos = [modelo] + [m for m in MODELOS_RESPALDO if m != modelo]
+    for m in [c for c in candidatos if c not in _saturados] or candidatos:
+        try:
+            return cliente.models.generate_content(model=m, contents=historial, config=config)
+        except genai.errors.ServerError as e:
+            _saturados.add(m)
+            print(f"  ({m} saturado, error {e.code}; paso al siguiente modelo)")
+            time.sleep(1)
+    _saturados.clear()  # todos fallaron: la próxima vez se vuelven a probar todos
     raise RuntimeError("Todos los modelos están saturados: probá en unos minutos.")
 
 
