@@ -30,6 +30,10 @@ MAX_PASOS = 6  # tope de vueltas del loop: evita que el agente quede pidiendo to
 
 CATEGORIAS_QUEJA = ["logistica", "pedido_incorrecto", "producto", "atencion",
                     "stock_cancelacion", "otro"]
+SUBTIPOS = ["atraso", "plazo_largo", "no_llego", "error_entrega", "sin_seguimiento", "danado",
+            "producto_equivocado", "faltan_piezas", "calidad", "distinto_al_anuncio",
+            "no_funciona", "sin_respuesta", "cambio_devolucion", "sin_stock", "cancelado",
+            "precio", "pago", "sin_queja_clara"]
 
 
 # =============================================================================
@@ -65,14 +69,22 @@ def conectar() -> duckdb.DuckDBPyConnection:
 
 
 def metricas_quejas(agrupar_por: str, categoria_queja: str | None = None,
+                    subtipo: str | None = None,
                     top_n: int = 10, min_pedidos: int = 50) -> list[dict]:
     """Ranking de segmentos por tasa de quejas (cada 1.000 pedidos)."""
     if agrupar_por not in ("categoria_producto", "vendedor", "estado_cliente"):
         raise ValueError(f"agrupar_por inválido: {agrupar_por}")
     if categoria_queja is not None and categoria_queja not in CATEGORIAS_QUEJA:
         raise ValueError(f"categoria_queja inválida: {categoria_queja}")
+    if subtipo is not None and subtipo not in SUBTIPOS:
+        raise ValueError(f"subtipo inválido: {subtipo}")
 
-    filtro = "AND q.categoria = $cat" if categoria_queja else ""
+    # Los filtros se suman: categoría sola, subtipo solo, o los dos.
+    filtro = ""
+    if categoria_queja:
+        filtro += " AND q.categoria = $cat"
+    if subtipo:
+        filtro += " AND q.subtipo = $sub"
     sql = SQL_BASE + f"""
     SELECT
         p.{agrupar_por}                                   AS segmento,
@@ -90,6 +102,8 @@ def metricas_quejas(agrupar_por: str, categoria_queja: str | None = None,
     params = {"min_pedidos": min_pedidos, "top_n": top_n}
     if categoria_queja:
         params["cat"] = categoria_queja
+    if subtipo:
+        params["sub"] = subtipo
     with conectar() as con:
         return con.execute(sql, params).df().to_dict("records")
 
@@ -163,6 +177,15 @@ DECLARACIONES = [
                         "stock_cancelacion=vendido sin stock o cancelado."
                     ),
                 },
+                "subtipo": {
+                    "type": "string",
+                    "enum": SUBTIPOS,
+                    "description": (
+                        "Filtra un problema específico dentro de la categoría. Usalo SIEMPRE que "
+                        "la pregunta nombre un problema concreto (ej. 'faltan piezas', 'atraso', "
+                        "'no llegó', 'llegó dañado') en vez de contar toda la categoría."
+                    ),
+                },
                 "top_n": {"type": "integer", "description": "Cuántos segmentos devolver (default 10)."},
                 "min_pedidos": {
                     "type": "integer",
@@ -186,9 +209,8 @@ DECLARACIONES = [
                 "categoria_queja": {"type": "string", "enum": CATEGORIAS_QUEJA},
                 "subtipo": {
                     "type": "string",
-                    "description": "Opcional. Ej: atraso, no_llego, danado, faltan_piezas, "
-                                   "producto_equivocado, calidad, distinto_al_anuncio, "
-                                   "no_funciona, sin_respuesta, cambio_devolucion.",
+                    "enum": SUBTIPOS,
+                    "description": "Opcional: un problema específico dentro de la categoría.",
                 },
                 "segmento_tipo": {
                     "type": "string",
@@ -242,7 +264,10 @@ def llamar_modelo(cliente, modelo, historial, config, reintentos: int = 2):
     raise RuntimeError("Todos los modelos están saturados: probá en unos minutos.")
 
 
-def preguntar(pregunta: str, modelo: str = MODELO_DEFAULT, verbose: bool = True) -> str:
+def preguntar(pregunta: str, modelo: str = MODELO_DEFAULT, verbose: bool = True,
+              historial: list | None = None) -> str:
+    """Responde una pregunta. Si se pasa `historial`, lo usa y lo agranda en el lugar:
+    así el modo chat "recuerda" las preguntas anteriores (la memoria es solo esta lista)."""
     cliente = genai.Client()
     config = types.GenerateContentConfig(
         system_instruction=INSTRUCCIONES,
@@ -250,13 +275,16 @@ def preguntar(pregunta: str, modelo: str = MODELO_DEFAULT, verbose: bool = True)
         temperature=0,
     )
     # La "conversación" es una lista de mensajes que vamos agrandando en cada vuelta.
-    historial = [types.Content(role="user", parts=[types.Part(text=pregunta)])]
+    if historial is None:
+        historial = []
+    historial.append(types.Content(role="user", parts=[types.Part(text=pregunta)]))
 
     for paso in range(1, MAX_PASOS + 1):
         respuesta = llamar_modelo(cliente, modelo, historial, config)
         pedidos = respuesta.function_calls or []
 
         if not pedidos:  # el modelo respondió con texto: terminamos
+            historial.append(respuesta.candidates[0].content)
             return respuesta.text
 
         # Guardamos el turno del modelo tal cual (incluye su pedido de tools).
@@ -277,12 +305,40 @@ def preguntar(pregunta: str, modelo: str = MODELO_DEFAULT, verbose: bool = True)
     return "No llegué a una respuesta en el máximo de pasos permitido."
 
 
+def chat(modelo: str) -> None:
+    """Modo conversación en la terminal: escribís, responde, y recuerda lo anterior."""
+    print(f"Copiloto de quejas (modelo {modelo}). Escribí tu pregunta; 'salir' para terminar, "
+          "'nuevo' para empezar una conversación de cero.\n")
+    historial: list = []
+    while True:
+        try:
+            pregunta = input("vos> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        if not pregunta:
+            continue
+        if pregunta.lower() in ("salir", "exit", "quit"):
+            break
+        if pregunta.lower() == "nuevo":
+            historial = []
+            print("(conversación nueva)\n")
+            continue
+        try:
+            print("\ncopiloto> " + preguntar(pregunta, modelo=modelo, historial=historial) + "\n")
+        except Exception as e:
+            print(f"\n(error: {e})\n")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("pregunta")
+    parser.add_argument("pregunta", nargs="?", help="Si la omitís, entra en modo chat.")
     parser.add_argument("--modelo", default=MODELO_DEFAULT)
     args = parser.parse_args()
     load_dotenv(RAIZ / ".env")
+    if args.pregunta is None:
+        chat(args.modelo)
+        return
     print(f"\n{args.pregunta}\n")
     print("\n" + preguntar(args.pregunta, modelo=args.modelo))
 
