@@ -24,8 +24,8 @@ from google.genai import types
 
 RAIZ = Path(__file__).resolve().parents[1]
 DB_PATH = RAIZ / "data" / "olist.duckdb"
-MODELO_DEFAULT = "gemini-3.1-flash-lite"
-MODELOS_RESPALDO = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+MODELO_DEFAULT = "gemini-3.5-flash-lite"  # el más disponible en el plan gratis (dic-2026)
+MODELOS_RESPALDO = ["gemini-3.1-flash-lite", "gemini-3.8-flash"]
 MAX_PASOS = 6  # tope de vueltas del loop: evita que el agente quede pidiendo tools para siempre
 
 CATEGORIAS_QUEJA = ["logistica", "pedido_incorrecto", "producto", "atencion",
@@ -233,6 +233,9 @@ Respondés en castellano rioplatense, breve y con números concretos.
 - Usá las tools para obtener datos: nunca inventes cifras.
 - Si citás comentarios, traducilos al castellano.
 - Si la pregunta no se puede responder con las tools disponibles, decilo.
+- No afirmes correlaciones ni tendencias que no hayas calculado con una tool. Si el usuario
+  trae una hipótesis, mostrá también los datos que la contradicen, no solo los que la apoyan.
+- Distinguí lo que sale de los datos de lo que es conocimiento general tuyo (aclaralo).
 """
 
 
@@ -251,27 +254,32 @@ def ejecutar_tool(nombre: str, args: dict) -> dict:
         return {"error": f"{type(e).__name__}: {e}"}
 
 
-_saturados: set[str] = set()  # modelos que dieron 503 en esta sesión: no se reintentan
+SATURADO_SEGUNDOS = 120
+_saturados: dict[str, float] = {}  # modelo -> momento en que dio 503 (se saltea por 2 minutos)
 
 
-def llamar_modelo(cliente, modelo, historial, config):
+def llamar_modelo(cliente, modelo, historial, config, rondas: int = 2):
     """generate_content con respaldo ante 503 (modelo saturado, frecuente en el plan gratis).
-    Si un modelo da 503, se lo saltea por el resto de la sesión y se usa el siguiente:
-    así el chat no pierde tiempo reintentando en cada pregunta."""
+    Un modelo que da 503 se saltea durante SATURADO_SEGUNDOS y se usa el siguiente;
+    si fallan todos, espera unos segundos y hace una ronda más."""
     candidatos = [modelo] + [m for m in MODELOS_RESPALDO if m != modelo]
-    for m in [c for c in candidatos if c not in _saturados] or candidatos:
-        try:
-            return cliente.models.generate_content(model=m, contents=historial, config=config)
-        except genai.errors.ServerError as e:
-            _saturados.add(m)
-            print(f"  ({m} saturado, error {e.code}; paso al siguiente modelo)")
-            time.sleep(1)
-    _saturados.clear()  # todos fallaron: la próxima vez se vuelven a probar todos
+    for ronda in range(rondas):
+        ahora = time.time()
+        disponibles = [m for m in candidatos
+                       if ahora - _saturados.get(m, 0) > SATURADO_SEGUNDOS] or candidatos
+        for m in disponibles:
+            try:
+                return cliente.models.generate_content(model=m, contents=historial, config=config)
+            except genai.errors.ServerError as e:
+                _saturados[m] = time.time()
+                print(f"  ({m} saturado, error {e.code}; paso al siguiente modelo)", flush=True)
+        if ronda < rondas - 1:
+            time.sleep(5)
     raise RuntimeError("Todos los modelos están saturados: probá en unos minutos.")
 
 
 def preguntar(pregunta: str, modelo: str = MODELO_DEFAULT, verbose: bool = True,
-              historial: list | None = None) -> str:
+              historial: list | None = None, pasos: list | None = None) -> str:
     """Responde una pregunta. Si se pasa `historial`, lo usa y lo agranda en el lugar:
     así el modo chat "recuerda" las preguntas anteriores (la memoria es solo esta lista)."""
     cliente = genai.Client()
@@ -279,6 +287,9 @@ def preguntar(pregunta: str, modelo: str = MODELO_DEFAULT, verbose: bool = True,
         system_instruction=INSTRUCCIONES,
         tools=[types.Tool(function_declarations=DECLARACIONES)],
         temperature=0,
+        # Razonamiento bajo: para elegir tools alcanza, y los modelos "flash" con razonamiento
+        # alto pueden tardar minutos en el plan gratis.
+        thinking_config=types.ThinkingConfig(thinking_level="low"),
     )
     # La "conversación" es una lista de mensajes que vamos agrandando en cada vuelta.
     if historial is None:
@@ -301,6 +312,8 @@ def preguntar(pregunta: str, modelo: str = MODELO_DEFAULT, verbose: bool = True,
         for fc in pedidos:
             args = dict(fc.args or {})
             resultado = ejecutar_tool(fc.name, args)
+            if pasos is not None:  # para que una interfaz (ej. la app) muestre qué hizo el agente
+                pasos.append({"paso": paso, "tool": fc.name, "args": args, "resultado": resultado})
             if verbose:
                 filas = len(resultado.get("resultado", [])) if "resultado" in resultado else "ERROR"
                 print(f"  [paso {paso}] {fc.name}({json.dumps(args, ensure_ascii=False)}) -> {filas} filas")

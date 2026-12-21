@@ -1,0 +1,6 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+# Solo accesible desde esta Mac (no desde la red local)
+address = "localhost"

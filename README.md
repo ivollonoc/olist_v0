@@ -23,3 +23,10 @@ uv run python -m copilot_pricing.cargar_olist
 ```
 
 Para explorar la base: `duckdb -ui data/olist.duckdb` (ver `sql/00_guia_duckdb.sql`).
+
+Para usar el copiloto (requiere `GEMINI_API_KEY` en `.env`, ver `.env.example`):
+
+```bash
+uv run streamlit run app/app.py                 # app de chat en http://localhost:8501
+uv run python 01_tool_use/agente_minimo.py      # chat en la terminal
+```
