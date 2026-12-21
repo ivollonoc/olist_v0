@@ -3,23 +3,21 @@
 Uso:
     uv run streamlit run app/app.py
 
-Es solo una interfaz: toda la lógica (tools, declaraciones, loop) vive en
-01_tool_use/agente_minimo.py. La app guarda la conversación y muestra, debajo de
+Es solo una interfaz: el agente (copilot_pricing.agente_mcp) usa las tools del
+servidor MCP (mcp_server/servidor.py). La app guarda la conversación y muestra, debajo de
 cada respuesta, qué tools usó el agente y qué datos le devolvieron.
 """
 
 import json
-import sys
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 
-RAIZ = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ / "01_tool_use"))  # la carpeta empieza con número: no es un paquete
+from copilot_pricing import agente_mcp as agente
 
-import agente_minimo as agente  # noqa: E402
+RAIZ = Path(__file__).resolve().parents[1]
 
 load_dotenv(RAIZ / ".env")
 
@@ -29,6 +27,7 @@ EJEMPLOS = [
     "¿Qué categoría de producto tiene más quejas por faltan piezas?",
     "¿En qué estados hay más quejas de logística?",
     "¿Qué vendedores tienen más quejas de atención y qué dicen los clientes?",
+    "¿Hay correlación entre la cantidad de pedidos de un estado y su tasa de quejas?",
 ]
 
 # --- Estado de la sesión: sobrevive entre interacciones del usuario --------------
@@ -68,8 +67,19 @@ def mostrar_pasos(pasos: list[dict]) -> None:
             if "error" in p["resultado"]:
                 st.error(p["resultado"]["error"])
             else:
-                filas = p["resultado"]["resultado"]
-                st.dataframe(pd.DataFrame(filas), hide_index=True, use_container_width=True)
+                datos = p["resultado"]["resultado"]
+                if isinstance(datos, dict) and "columnas" in datos:  # resultado de consultar_sql
+                    df = pd.DataFrame(datos["filas"], columns=datos["columnas"])
+                    if datos.get("truncado"):
+                        st.caption("Resultado truncado a 200 filas.")
+                else:
+                    df = pd.DataFrame(datos if isinstance(datos, list) else [datos])
+                st.dataframe(df, hide_index=True, use_container_width=True)
+
+
+def texto_seguro(texto: str) -> str:
+    """Streamlit interpreta $...$ como fórmula matemática: 'R$ 22' se rompía. Lo escapamos."""
+    return texto.replace("$", "\\$")
 
 
 # --- Conversación ----------------------------------------------------------------
@@ -77,7 +87,7 @@ st.title("💬 ¿Por qué se quejan los clientes?")
 
 for m in st.session_state.mensajes:
     with st.chat_message(m["rol"]):
-        st.markdown(m["texto"])
+        st.markdown(texto_seguro(m["texto"]))
         mostrar_pasos(m.get("pasos", []))
 
 pregunta = st.chat_input("Preguntá algo sobre las quejas…") or ejemplo_elegido
@@ -85,17 +95,17 @@ pregunta = st.chat_input("Preguntá algo sobre las quejas…") or ejemplo_elegid
 if pregunta:
     st.session_state.mensajes.append({"rol": "user", "texto": pregunta})
     with st.chat_message("user"):
-        st.markdown(pregunta)
+        st.markdown(texto_seguro(pregunta))
 
     with st.chat_message("assistant"):
         pasos: list[dict] = []
         with st.spinner("Consultando los datos…"):
             try:
-                respuesta = agente.preguntar(pregunta, modelo=modelo, verbose=False,
-                                             historial=st.session_state.historial, pasos=pasos)
+                respuesta = agente.preguntar(pregunta, st.session_state.historial,
+                                             modelo=modelo, pasos=pasos)
             except Exception as e:
                 respuesta = f"⚠️ No pude responder: {e}"
-        st.markdown(respuesta)
+        st.markdown(texto_seguro(respuesta))
         mostrar_pasos(pasos)
 
     st.session_state.mensajes.append({"rol": "assistant", "texto": respuesta, "pasos": pasos})

@@ -28,5 +28,13 @@ Para usar el copiloto (requiere `GEMINI_API_KEY` en `.env`, ver `.env.example`):
 
 ```bash
 uv run streamlit run app/app.py                 # app de chat en http://localhost:8501
-uv run python 01_tool_use/agente_minimo.py      # chat en la terminal
+uv run python -m copilot_pricing.agente_mcp     # chat en la terminal
+```
+
+Las tools viven en un servidor MCP (`mcp_server/servidor.py`): el agente las descubre y las
+llama por el protocolo, y cualquier otro cliente MCP (Claude Desktop, Claude Code, Cursor)
+puede usarlas igual. Para probarlas a mano:
+
+```bash
+npx @modelcontextprotocol/inspector uv run python mcp_server/servidor.py
 ```
