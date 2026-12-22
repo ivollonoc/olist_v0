@@ -18,7 +18,8 @@ Requiere Python 3.12 y [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-# Descargar los CSV de Olist en data/raw/olist/ y cargarlos en DuckDB:
+# Descargar los CSV de Olist en data/raw/olist/ y cargarlos en DuckDB
+# (también carga las quejas ya clasificadas desde data/etiquetado/*.parquet):
 uv run python -m copilot_pricing.cargar_olist
 ```
 

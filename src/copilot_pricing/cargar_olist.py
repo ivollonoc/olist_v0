@@ -4,8 +4,11 @@ Uso:
     uv run python -m copilot_pricing.cargar_olist
 
 Requiere los CSV en data/raw/olist/ (ver README para descargarlos).
-Crea data/olist.duckdb con un schema `raw` y una tabla por CSV, sin transformar.
-El modelado (limpieza, tipos, tablas de hechos y dimensiones) viene después, en sql/.
+Crea data/olist.duckdb con:
+- schema `raw`: una tabla por CSV, sin transformar.
+- schema `etiquetado`: las quejas ya clasificadas, desde data/etiquetado/*.parquet
+  (versionados en el repo). Así no hace falta volver a clasificar con el LLM para usar el
+  copiloto; para reclasificar está copilot_pricing.clasificar_todo.
 """
 
 from pathlib import Path
@@ -14,6 +17,7 @@ import duckdb
 
 RAIZ = Path(__file__).resolve().parents[2]
 CSV_DIR = RAIZ / "data" / "raw" / "olist"
+ETIQUETAS_DIR = RAIZ / "data" / "etiquetado"
 DB_PATH = RAIZ / "data" / "olist.duckdb"
 
 # nombre de tabla -> archivo CSV
@@ -45,6 +49,15 @@ def main() -> None:
         )
         n = con.execute(f"SELECT count(*) FROM raw.{tabla}").fetchone()[0]
         print(f"raw.{tabla:<22} {n:>9,} filas")
+
+    # Etiquetas del LLM: se cargan desde Parquet (resultado de clasificar_todo).
+    con.execute("CREATE SCHEMA IF NOT EXISTS etiquetado")
+    for parquet in sorted(ETIQUETAS_DIR.glob("*.parquet")):
+        tabla = parquet.stem
+        con.execute(f"CREATE OR REPLACE TABLE etiquetado.{tabla} AS SELECT * FROM read_parquet(?)",
+                    [str(parquet)])
+        n = con.execute(f"SELECT count(*) FROM etiquetado.{tabla}").fetchone()[0]
+        print(f"etiquetado.{tabla:<15} {n:>9,} filas")
     con.close()
     print(f"\nBase creada en {DB_PATH.relative_to(RAIZ)}")
 

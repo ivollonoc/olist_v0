@@ -36,6 +36,15 @@ if "historial" not in st.session_state:
     st.session_state.mensajes = []   # lo que ve el usuario en pantalla
 
 
+def conexion_mcp() -> "agente.SesionMCP":
+    """Una conexión al servidor MCP por sesión de navegador: se abre en la primera pregunta
+    y se reusa (ahorra ~1 s por pregunta). Si se cayó, se abre otra."""
+    sesion = st.session_state.get("conexion")
+    if sesion is None or not sesion.viva:
+        sesion = st.session_state.conexion = agente.SesionMCP()
+    return sesion
+
+
 def nueva_conversacion() -> None:
     st.session_state.historial = []
     st.session_state.mensajes = []
@@ -101,8 +110,8 @@ if pregunta:
         pasos: list[dict] = []
         with st.spinner("Consultando los datos…"):
             try:
-                respuesta = agente.preguntar(pregunta, st.session_state.historial,
-                                             modelo=modelo, pasos=pasos, origen="app")
+                respuesta = conexion_mcp().preguntar(pregunta, st.session_state.historial,
+                                                     modelo=modelo, pasos=pasos, origen="app")
             except Exception as e:
                 respuesta = f"⚠️ No pude responder: {e}"
         st.markdown(texto_seguro(respuesta))

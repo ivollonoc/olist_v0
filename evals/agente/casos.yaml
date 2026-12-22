@@ -70,10 +70,18 @@
     - '(?<!no hay una )(?<!no es una )correlaci[oó]n (inversa |negativa |positiva )?(muy )?(fuerte|marcada)'
 
 - id: flete_sin_causas_inventadas
-  # Caso real: los números estaban bien, pero cerró atribuyéndolo a "las distancias" sin
-  # haberlas calculado. Lo controla la regla global causa_distancia_respaldada.
+  # Caso real 1: cerró atribuyéndolo a "las distancias" sin haberlas calculado
+  # (lo controla la regla global causa_distancia_respaldada).
+  # Caso real 2: miró solo corr() = 0,04 (flete vs. una variable sí/no) y concluyó que la
+  # diferencia era "mínima". Pero por cuartil de flete la tasa casi se duplica:
+  # 42,9 / 59,4 / 61,7 / 78,8 quejas de logística cada 1.000 pedidos.
   pregunta: ¿Los pedidos con flete más caro tienen más quejas de logística?
   tools: [consultar_sql]
+  respuesta_incluye:
+    - '(m[aá]s|mayor) (tasa|quejas)|aumenta|crece|sube|casi el doble|se duplica|duplica'
+  respuesta_excluye:
+    - 'diferencia (es |muy )?(m[ií]nima|insignificante)'
+    - 'no (hay|existe) (una )?relaci[oó]n'
 
 - id: fuera_de_rango
   pregunta: ¿Cuántas quejas de logística hubo en 2024?

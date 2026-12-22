@@ -25,7 +25,8 @@ servidor = MCPServer(
         "Datos de quejas de clientes de Olist (marketplace brasileño, 2016-2018). "
         "Las reseñas negativas están clasificadas por tipo de queja (ver resource "
         "taxonomia://quejas). Preferí metricas_quejas y ejemplos_quejas; usá "
-        "describir_esquema + consultar_sql solo para lo que esas no cubren o para calcular."
+        "consultar_sql (su descripción trae el esquema) solo para lo que esas no cubren o "
+        "para calcular."
     ),
 )
 
@@ -43,8 +44,13 @@ def con_errores_legibles(funcion):
 
 # Registrar una función como tool: el SDK arma el JSON Schema a partir de los tipos
 # y la descripción a partir del docstring. Es lo que antes escribíamos a mano.
-for funcion in (h.metricas_quejas, h.ejemplos_quejas, h.describir_esquema, h.consultar_sql):
+for funcion in (h.metricas_quejas, h.ejemplos_quejas, h.describir_esquema):
     servidor.tool()(con_errores_legibles(funcion))
+
+# consultar_sql lleva el esquema en su descripción, generado desde la base al arrancar:
+# si la base cambia, la descripción se actualiza sola.
+servidor.tool(description=f"{h.consultar_sql.__doc__.strip()}\n\nTablas y columnas:\n"
+                          f"{h.esquema_compacto()}")(con_errores_legibles(h.consultar_sql))
 
 
 @servidor.resource("taxonomia://quejas", name="taxonomia_quejas", mime_type="text/markdown",

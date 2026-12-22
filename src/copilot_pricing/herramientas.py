@@ -164,6 +164,29 @@ def describir_esquema() -> list[dict]:
         """).df().to_dict("records")
 
 
+def esquema_compacto() -> str:
+    """El esquema en una línea por tabla: 'raw.orders: order_id VARCHAR, ...'.
+    El servidor lo pega en la descripción de consultar_sql (~550 tokens) para que el modelo
+    no tenga que adivinar nombres de tablas ni gastar un paso pidiéndolos."""
+    tablas = "\n".join(f"- {t['tabla']}: {t['columnas']}" for t in describir_esquema())
+    return tablas + "\n\n" + RELACIONES
+
+
+# Cómo se unen las tablas: el esquema solo no lo dice, y el modelo lo adivinaba mal.
+RELACIONES = """Cómo se unen:
+- etiquetado.quejas.review_id = raw.reviews.review_id (quejas NO tiene order_id: pasá por raw.reviews)
+- raw.reviews.order_id = raw.orders.order_id = raw.order_items.order_id = raw.payments.order_id
+- raw.orders.customer_id = raw.customers.customer_id
+- raw.order_items.product_id = raw.products.product_id; raw.order_items.seller_id = raw.sellers.seller_id
+- raw.products.product_category_name = raw.category_translation.product_category_name
+- Una reseña puede tener varias filas en etiquetado.quejas (una por categoría): contá con
+  count(DISTINCT review_id). Un pedido puede tener varios ítems: agregá por order_id antes de unir."""
+
+
+def _tablas_validas() -> str:
+    return ", ".join(t["tabla"] for t in describir_esquema())
+
+
 def consultar_sql(
     sql: Annotated[str, Field(description=(
         "Una sola consulta SELECT (o WITH ... SELECT) en dialecto DuckDB sobre las tablas "
@@ -189,6 +212,10 @@ def consultar_sql(
             filas = cursor.fetchmany(MAX_FILAS_SQL + 1)
         except duckdb.InterruptException:
             raise TimeoutError(f"La consulta superó {TIMEOUT_SQL_SEGUNDOS} s: simplificala o filtrá más.")
+        except duckdb.CatalogException as e:
+            # Error que enseña: si inventó una tabla, le devolvemos las que existen,
+            # así se corrige en el próximo paso sin tener que pedir el esquema.
+            raise ValueError(f"{e}\nTablas válidas (usá el prefijo de schema): {_tablas_validas()}")
         finally:
             reloj.cancel()
 
