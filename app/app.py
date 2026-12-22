@@ -102,7 +102,7 @@ if pregunta:
         with st.spinner("Consultando los datos…"):
             try:
                 respuesta = agente.preguntar(pregunta, st.session_state.historial,
-                                             modelo=modelo, pasos=pasos)
+                                             modelo=modelo, pasos=pasos, origen="app")
             except Exception as e:
                 respuesta = f"⚠️ No pude responder: {e}"
         st.markdown(texto_seguro(respuesta))

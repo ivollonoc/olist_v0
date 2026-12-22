@@ -21,3 +21,6 @@ notas/
 
 # Configuración local de herramientas
 .claude/
+
+# Trazas del agente (locales; pueden ser muchas)
+trazas/

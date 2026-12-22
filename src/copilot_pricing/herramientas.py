@@ -10,6 +10,7 @@ Guardrails duros (en código, el modelo no puede saltearlos):
 - consultar_sql: una sola sentencia SELECT, máximo de filas y timeout.
 """
 
+import os
 import threading
 from pathlib import Path
 from typing import Annotated, Literal
@@ -18,7 +19,8 @@ import duckdb
 from pydantic import Field
 
 RAIZ = Path(__file__).resolve().parents[2]
-DB_PATH = RAIZ / "data" / "olist.duckdb"
+# COPILOTO_DB permite apuntar a otra base (por ejemplo, una copia para correr evals).
+DB_PATH = Path(os.environ.get("COPILOTO_DB") or RAIZ / "data" / "olist.duckdb")
 
 Segmento = Literal["categoria_producto", "vendedor", "estado_cliente"]
 CategoriaQueja = Literal["logistica", "pedido_incorrecto", "producto", "atencion",

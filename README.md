@@ -38,3 +38,21 @@ puede usarlas igual. Para probarlas a mano:
 ```bash
 npx @modelcontextprotocol/inspector uv run python mcp_server/servidor.py
 ```
+
+### Trazas y evals del agente
+
+Cada pregunta deja una línea JSON en `trazas/AAAA-MM-DD.jsonl` con la pregunta, cada llamada
+al modelo (incluidos los reintentos por saturación), los tokens, cada tool con sus argumentos,
+resultado y latencia, y la respuesta final. Las consultas de monitoreo están en SQL:
+
+```bash
+duckdb < sql/02_monitoreo_trazas.sql
+```
+
+Los evals del agente (`evals/agente/casos.yaml`) son preguntas con chequeos deterministas
+sobre la traza: qué tools usó y con qué argumentos, qué cifras dio, y reglas globales como
+"si habla de correlación, tiene que haberla calculado". Corren sobre una copia de la base:
+
+```bash
+uv run python evals/agente/correr.py
+```

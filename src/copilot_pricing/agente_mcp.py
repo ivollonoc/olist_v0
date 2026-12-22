@@ -13,7 +13,10 @@ Uso:
 import argparse
 import asyncio
 import json
+import os
 import time
+import uuid
+from datetime import datetime
 
 from dotenv import load_dotenv
 from google import genai
@@ -28,9 +31,12 @@ MODELOS_RESPALDO = ["gemini-3.1-flash-lite", "gemini-3.8-flash"]
 MAX_PASOS = 8
 
 # Cómo lanzar el servidor: el cliente lo arranca como subproceso y le habla por stdin/stdout.
-SERVIDOR = StdioServerParameters(
-    command="uv", args=["run", "python", "mcp_server/servidor.py"], cwd=str(RAIZ)
-)
+# El subproceso solo hereda unas pocas variables de entorno (PATH, HOME...): las que el
+# servidor necesite hay que pasarlas a mano. COPILOTO_DB elige la base (evals usan una copia).
+def servidor() -> StdioServerParameters:
+    env = {"COPILOTO_DB": os.environ["COPILOTO_DB"]} if os.environ.get("COPILOTO_DB") else None
+    return StdioServerParameters(command="uv", args=["run", "python", "mcp_server/servidor.py"],
+                                 cwd=str(RAIZ), env=env)
 
 INSTRUCCIONES = """Sos un copiloto de experiencia del cliente para un marketplace brasileño (datos Olist 2016-2018).
 Respondés en castellano rioplatense, breve y con números concretos.
@@ -76,27 +82,84 @@ SATURADO_SEGUNDOS = 120
 _saturados: dict[str, float] = {}
 
 
-def llamar_modelo(cliente, modelo, historial, config, rondas: int = 2):
+def llamar_modelo(cliente, modelo, historial, config, rondas: int = 2, intentos: list | None = None):
+    """Llama al modelo; si da 503 prueba con los de respaldo. Anota cada intento en `intentos`."""
     candidatos = [modelo] + [m for m in MODELOS_RESPALDO if m != modelo]
     for ronda in range(rondas):
         ahora = time.time()
         disponibles = [m for m in candidatos
                        if ahora - _saturados.get(m, 0) > SATURADO_SEGUNDOS] or candidatos
         for m in disponibles:
+            t0 = time.perf_counter()
             try:
-                return cliente.models.generate_content(model=m, contents=historial, config=config)
-            except genai.errors.ServerError:
+                respuesta = cliente.models.generate_content(model=m, contents=historial, config=config)
+            except genai.errors.ServerError as e:
                 _saturados[m] = time.time()
+                if intentos is not None:
+                    intentos.append({"modelo": m, "ok": False, "error": str(e)[:200],
+                                     "segundos": round(time.perf_counter() - t0, 2)})
+                continue
+            if intentos is not None:
+                intentos.append({"modelo": m, "ok": True,
+                                 "segundos": round(time.perf_counter() - t0, 2)})
+            return respuesta
         if ronda < rondas - 1:
             time.sleep(5)
     raise RuntimeError("Todos los modelos están saturados: probá en unos minutos.")
 
 
+# --- Trazas: una línea JSON por pregunta en trazas/AAAA-MM-DD.jsonl ----------------
+
+DIR_TRAZAS = RAIZ / "trazas"
+
+
+def tokens(respuesta) -> dict:
+    u = respuesta.usage_metadata
+    if u is None:
+        return {}
+    return {"entrada": u.prompt_token_count or 0, "salida": u.candidates_token_count or 0,
+            "pensamiento": u.thoughts_token_count or 0, "total": u.total_token_count or 0}
+
+
+def guardar_traza(traza: dict) -> None:
+    DIR_TRAZAS.mkdir(exist_ok=True)
+    archivo = DIR_TRAZAS / f"{traza['inicio'][:10]}.jsonl"
+    with archivo.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(traza, ensure_ascii=False, default=str) + "\n")
+
+
 # --- El loop del agente -----------------------------------------------------------
 
 async def preguntar_async(pregunta: str, historial: list, modelo: str = MODELO_DEFAULT,
-                          pasos: list | None = None, verbose: bool = False) -> str:
-    async with Client(SERVIDOR) as mcp:
+                          pasos: list | None = None, verbose: bool = False,
+                          origen: str = "cli", traza: dict | None = None,
+                          guardar: bool = True) -> str:
+    """Corre el loop y deja registro en `traza` (dict que se completa) y en trazas/*.jsonl."""
+    traza = traza if traza is not None else {}
+    traza.update({
+        "id": uuid.uuid4().hex[:12], "inicio": datetime.now().isoformat(timespec="seconds"),
+        "origen": origen, "modelo_pedido": modelo, "pregunta": pregunta,
+        "turno": sum(1 for c in historial if c.role == "user" and c.parts and c.parts[0].text),
+        "llamadas": [], "tools": [], "respuesta": None, "error": None, "tope_pasos": False,
+    })
+    t0 = time.perf_counter()
+    try:
+        respuesta = await _loop(pregunta, historial, modelo, pasos, verbose, traza)
+        traza["respuesta"] = respuesta
+        return respuesta
+    except Exception as e:
+        traza["error"] = f"{type(e).__name__}: {e}"
+        raise
+    finally:
+        traza["segundos"] = round(time.perf_counter() - t0, 2)
+        traza["pasos"] = max((ll["paso"] for ll in traza["llamadas"]), default=0)
+        traza["tokens_total"] = sum(ll.get("tokens", {}).get("total", 0) for ll in traza["llamadas"])
+        if guardar:
+            guardar_traza(traza)
+
+
+async def _loop(pregunta, historial, modelo, pasos, verbose, traza) -> str:
+    async with Client(servidor()) as mcp:
         # 1. Descubrir las tools del servidor (antes estaban escritas en este archivo).
         tools_mcp = (await mcp.list_tools()).tools
         config = types.GenerateContentConfig(
@@ -110,7 +173,11 @@ async def preguntar_async(pregunta: str, historial: list, modelo: str = MODELO_D
 
         for paso in range(1, MAX_PASOS + 1):
             # generate_content es bloqueante: lo corremos en un hilo para no trabar el loop async.
-            respuesta = await asyncio.to_thread(llamar_modelo, gemini, modelo, historial, config)
+            intentos: list = []
+            respuesta = await asyncio.to_thread(llamar_modelo, gemini, modelo, historial, config,
+                                                intentos=intentos)
+            traza["llamadas"].append({"paso": paso, "intentos": intentos,
+                                      "modelo": intentos[-1]["modelo"], "tokens": tokens(respuesta)})
             historial.append(respuesta.candidates[0].content)
             pedidos = respuesta.function_calls or []
             if not pedidos:
@@ -120,7 +187,12 @@ async def preguntar_async(pregunta: str, historial: list, modelo: str = MODELO_D
             for fc in pedidos:
                 args = dict(fc.args or {})
                 # 2. Ejecutar = pedírselo al servidor MCP.
+                t_tool = time.perf_counter()
                 resultado = resultado_a_dict(await mcp.call_tool(fc.name, args))
+                traza["tools"].append({"paso": paso, "tool": fc.name, "args": args,
+                                       "ok": "error" not in resultado,
+                                       "segundos": round(time.perf_counter() - t_tool, 3),
+                                       "resultado": resultado})
                 if pasos is not None:
                     pasos.append({"paso": paso, "tool": fc.name, "args": args, "resultado": resultado})
                 if verbose:
@@ -130,14 +202,17 @@ async def preguntar_async(pregunta: str, historial: list, modelo: str = MODELO_D
                     name=fc.name, response=json.loads(json.dumps(resultado, default=str))))
             historial.append(types.Content(role="user", parts=partes))
 
+    traza["tope_pasos"] = True
     return "No llegué a una respuesta en el máximo de pasos permitido."
 
 
 def preguntar(pregunta: str, historial: list | None = None, modelo: str = MODELO_DEFAULT,
-              pasos: list | None = None, verbose: bool = False) -> str:
+              pasos: list | None = None, verbose: bool = False, origen: str = "cli",
+              traza: dict | None = None, guardar: bool = True) -> str:
     """Versión sincrónica (para la app y la terminal)."""
     return asyncio.run(preguntar_async(pregunta, historial if historial is not None else [],
-                                       modelo=modelo, pasos=pasos, verbose=verbose))
+                                       modelo=modelo, pasos=pasos, verbose=verbose,
+                                       origen=origen, traza=traza, guardar=guardar))
 
 
 def main() -> None:
